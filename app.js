@@ -116,6 +116,6 @@ document.getElementById("resetButton").addEventListener("click",()=>{
   state.tasks.filter(t=>t.period===activePeriod).forEach(t=>state.checks[checkKey(t)]=false);save();render();
 });
 window.MyHappyHomeGetState=()=>state;
-window.MyHappyHomeApplyCloudState=next=>{state={tasks:Array.isArray(next.tasks)?next.tasks:[],checks:next.checks||{},kidChecks:next.kidChecks||{}};save();render();};
+window.MyHappyHomeApplyCloudState=next=>{state={tasks:Array.isArray(next.tasks)?next.tasks:[],checks:next.checks||{},kidChecks:next.kidChecks||{}};localStorage.setItem(STORE_KEY,JSON.stringify(state));render();};
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
 render();
