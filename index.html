@@ -19,6 +19,27 @@
     <div class="date-pill" id="todayLabel"></div>
   </header>
   <main class="app-wrap">
+    <section class="cloud-card" id="familyCloud" aria-labelledby="cloudTitle">
+      <div class="cloud-heading"><div><p class="eyebrow dark">FAMILY SHARING</p><h2 id="cloudTitle">💗 Share My Happy Home</h2></div><span class="cloud-lock">🔒 Private</span></div>
+      <p id="cloudStatus" class="cloud-status" aria-live="polite">Connecting securely…</p>
+      <div id="cloudAuth">
+        <p class="cloud-help">Create an account with your email, then sign in on your partner’s phone to share Layla and NJ’s progress.</p>
+        <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="authPassword">Password (at least 6 characters)</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Choose a password">
+        <div class="cloud-actions"><button id="signUpButton" type="button">Create account</button><button id="signInButton" type="button" class="secondary">Sign in</button></div>
+      </div>
+      <div id="cloudHousehold" class="hidden">
+        <p class="cloud-help">You're signed in! Create the shared family home on this phone, or join your partner’s home with their invite code.</p>
+        <button id="createHouseholdButton" type="button">Create our family home 💗</button>
+        <label for="inviteCodeInput">Already have an invite code?</label><input id="inviteCodeInput" type="text" autocomplete="off" placeholder="Enter invite code">
+        <button id="joinHouseholdButton" type="button" class="secondary">Join a family home</button>
+      </div>
+      <div id="cloudSignedIn" class="hidden">
+        <p class="cloud-help">Connected as <strong id="signedEmail"></strong></p>
+        <p id="householdCode" class="invite-code"></p>
+        <button id="signOutButton" type="button" class="secondary">Sign out</button>
+      </div>
+    </section>
     <section class="welcome-card">
       <div><p class="eyebrow dark">YOUR HAPPY HOME RESET</p><h2>Look at you, making things happen! ✨</h2><p id="encouragement">Every checkmark is a little win.</p></div>
       <div class="progress-ring" aria-label="Today's completion"><span id="progressPercent">0%</span><small>done</small></div>
