@@ -56,7 +56,7 @@ function renderKidsChallenge(){
     heading.append(name,age);card.appendChild(heading);
     const score=document.createElement("p");score.className="kid-score";
     const count=kid.chores.filter((_,i)=>!!state.kidChecks[today+"|"+kid.id+"|"+i]).length;
-    scores[kid.id]=count;score.textContent="🌟 "+count+" of "+kid.chores.length+" stars earned";card.appendChild(score);
+    scores[kid.id]=count;score.textContent="⭐".repeat(count)+"☆".repeat(kid.chores.length-count)+" "+count+"/"+kid.chores.length+" stars";card.appendChild(score);
     kid.chores.forEach((chore,i)=>{
       const label=document.createElement("label");label.className="kid-chore"+(state.kidChecks[today+"|"+kid.id+"|"+i]?" done":"");
       const input=document.createElement("input");input.type="checkbox";input.checked=!!state.kidChecks[today+"|"+kid.id+"|"+i];
