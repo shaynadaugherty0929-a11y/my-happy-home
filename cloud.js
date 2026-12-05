@@ -184,4 +184,5 @@
   client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>run(()=>checkSession(session)),0);});
   client.auth.getSession().then(({data,error})=>{if(error)message(error.message,true);else run(()=>checkSession(data.session));});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&householdId)refreshRemote();});
+  window.setInterval(()=>{if(householdId&&!document.hidden)refreshRemote();},15000);
 })();
