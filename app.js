@@ -33,7 +33,7 @@ function loadState(){
   try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)); if(saved && Array.isArray(saved.tasks)) { const existing = new Set(saved.tasks.map(t=>t.id)); const additions = starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))).filter(t=>!existing.has(t.id)); saved.tasks.push(...additions); saved.checks = saved.checks || {}; saved.kidChecks = saved.kidChecks || {}; return saved; } } catch(e){}
   return {tasks:starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))),checks:{},kidChecks:{}};
 }
-function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));}
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));if(window.MyHappyHomeCloud)window.MyHappyHomeCloud.queueSave();}
 function periodKey(period){
   const d=new Date(), y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
   if(period==="daily") return y+"-"+m+"-"+day;
@@ -113,7 +113,9 @@ document.getElementById("addTaskForm").addEventListener("submit",e=>{
 });
 document.getElementById("resetButton").addEventListener("click",()=>{
   if(!confirm("Clear the checkmarks for this "+activePeriod+" list? Your tasks will stay."))return;
-  state.tasks.filter(t=>t.period===activePeriod).forEach(t=>delete state.checks[checkKey(t)]);save();render();
+  state.tasks.filter(t=>t.period===activePeriod).forEach(t=>state.checks[checkKey(t)]=false);save();render();
 });
+window.MyHappyHomeGetState=()=>state;
+window.MyHappyHomeApplyCloudState=next=>{state={tasks:Array.isArray(next.tasks)?next.tasks:[],checks:next.checks||{},kidChecks:next.kidChecks||{}};save();render();};
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}
 render();
