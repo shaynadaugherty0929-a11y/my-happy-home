@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff8eaa">
+  <meta name="description" content="A cheerful room-by-room home cleaning tracker.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>My Happy Home</title>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-mark" aria-hidden="true">🏡</div>
+      <div><p class="eyebrow">A little progress makes a happy home</p><h1>My Happy Home</h1><p class="hero-subtitle">One little task at a time. You’ve got this! 💗</p></div>
+    </div>
+    <div class="date-pill" id="todayLabel"></div>
+  </header>
+
+  <main class="app-wrap">
+    <section class="welcome-card">
+      <div><p class="eyebrow dark">YOUR HAPPY HOME RESET</p><h2>Look at you, making things happen! ✨</h2><p id="encouragement">Every checkmark is a little win.</p></div>
+      <div class="progress-ring" aria-label="Today's completion"><span id="progressPercent">0%</span><small>done</small></div>
+    </section>
+
+    <section class="summary-grid" aria-label="Cleaning progress">
+      <article class="summary-card pink"><span>☀️</span><strong id="dailyCount">0/0</strong><small>Daily tasks</small></article>
+      <article class="summary-card purple"><span>🫧</span><strong id="weeklyCount">0/0</strong><small>Weekly tasks</small></article>
+      <article class="summary-card yellow"><span>🌷</span><strong id="monthlyCount">0/0</strong><small>Monthly tasks</small></article>
+    </section>
+
+    <nav class="tabs" aria-label="Cleaning schedule">
+      <button class="tab active" data-period="daily">☀️ Daily</button>
+      <button class="tab" data-period="weekly">🫧 Weekly</button>
+      <button class="tab" data-period="monthly">🌷 Monthly</button>
+    </nav>
+
+    <section class="task-panel">
+      <div class="section-heading"><div><p class="eyebrow dark" id="periodEyebrow">A FRESH START</p><h2 id="periodTitle">Daily tidy-up</h2></div><span class="period-note" id="periodNote">Fresh checkmarks every day</span></div>
+      <div id="roomLists"></div>
+      <div class="empty-state hidden" id="emptyState">No tasks here yet. Add one below! 💕</div>
+    </section>
+
+    <section class="add-card">
+      <h2>➕ Add your own task</h2>
+      <form id="addTaskForm">
+        <label for="taskName">What needs doing?</label>
+        <input id="taskName" maxlength="90" placeholder="e.g. Wipe the fridge shelves" required>
+        <div class="form-row">
+          <div><label for="taskRoom">Which room?</label><select id="taskRoom"><option>Kitchen</option><option>Living Room</option><option>Bathroom</option><option>Bedroom</option><option>Laundry Room</option><option>Whole Home</option></select></div>
+          <div><label for="taskPeriod">How often?</label><select id="taskPeriod"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div>
+        </div>
+        <button class="add-button" type="submit">Add to my list 💗</button>
+      </form>
+    </section>
+
+    <footer><p>Made with love for your happy home 🏡</p><button id="resetButton" class="text-button" type="button">Reset this period’s checkmarks</button></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
