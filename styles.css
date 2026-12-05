@@ -9,3 +9,17 @@
 .add-card h2{font-size:17px;margin:0 0 14px}.add-card label{display:block;font-size:11px;font-weight:800;margin:0 0 6px;color:#786b7a}.add-card input,.add-card select{width:100%;border:1px solid #eadde5;border-radius:11px;padding:12px;background:#fffafd;color:var(--ink);font:inherit;font-size:13px;min-width:0}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.add-button{width:100%;border:0;border-radius:12px;padding:13px;background:linear-gradient(100deg,#ff8eaa,#c0a9ed);color:#fff;font-size:14px;font-weight:900}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:4px 0 12px}.text-button{border:0;background:none;color:#bd6e8b;text-decoration:underline;font-size:11px;padding:5px}
 @media(min-width:600px){.hero{padding-top:36px}.app-wrap{padding-left:22px;padding-right:22px}.task-panel,.add-card,.challenge-panel{padding:23px}.summary-card{padding:15px}.task-row{font-size:14px}.kids-grid{grid-template-columns:1fr 1fr}}
+
+.cloud-card{background:#fff;border:1px solid #f0dfe8;border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.cloud-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cloud-heading h2{font-size:18px;margin:0}
+.cloud-lock{font-size:10px;background:#edf8f0;color:#36784c;border-radius:20px;padding:6px 9px;font-weight:800}
+.cloud-status{font-size:12px;font-weight:800;color:#397b58;background:#eef8f1;border-radius:10px;padding:9px 11px;margin:10px 0}
+.cloud-status.error{color:#a33b54;background:#fff0f2}
+.cloud-help{font-size:12px;color:var(--muted);margin:8px 0 12px}
+.cloud-card label{display:block;font-size:11px;font-weight:800;margin:10px 0 5px;color:#786b7a}
+.cloud-card input{display:block;width:100%;border:1px solid #eadde5;border-radius:11px;padding:12px;background:#fffafd;color:var(--ink);font:inherit;font-size:13px}
+.cloud-card button{border:0;border-radius:11px;padding:11px 14px;background:linear-gradient(100deg,#ff8eaa,#c0a9ed);color:#fff;font-size:12px;font-weight:900;margin-top:10px}
+.cloud-card button.secondary{background:#f1eaf1;color:#756779}
+.cloud-actions{display:flex;gap:9px;flex-wrap:wrap}
+.invite-code{font-size:14px;font-weight:900;letter-spacing:1px;background:#fff5f8;border:1px dashed #e6a6bb;border-radius:10px;padding:10px}
