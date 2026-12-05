@@ -18,31 +18,33 @@
     </div>
     <div class="date-pill" id="todayLabel"></div>
   </header>
-
   <main class="app-wrap">
     <section class="welcome-card">
       <div><p class="eyebrow dark">YOUR HAPPY HOME RESET</p><h2>Look at you, making things happen! ✨</h2><p id="encouragement">Every checkmark is a little win.</p></div>
       <div class="progress-ring" aria-label="Today's completion"><span id="progressPercent">0%</span><small>done</small></div>
     </section>
-
     <section class="summary-grid" aria-label="Cleaning progress">
       <article class="summary-card pink"><span>☀️</span><strong id="dailyCount">0/0</strong><small>Daily tasks</small></article>
       <article class="summary-card purple"><span>🫧</span><strong id="weeklyCount">0/0</strong><small>Weekly tasks</small></article>
       <article class="summary-card yellow"><span>🌷</span><strong id="monthlyCount">0/0</strong><small>Monthly tasks</small></article>
     </section>
-
+    <section class="challenge-panel" aria-labelledby="challengeTitle">
+      <div class="section-heading"><div><p class="eyebrow dark">SIBLING SUPERSTAR TIME</p><h2 id="challengeTitle">🏆 Cleanup Captain Challenge</h2></div><span class="period-note">New stars every week</span></div>
+      <p class="challenge-intro">Every age-appropriate chore earns one star. Cheer each other on, and remember: helping is the real win!</p>
+      <div id="kidsChallenge" class="kids-grid"></div>
+      <p id="captainResult" class="captain-result" aria-live="polite">Your first stars are waiting!</p>
+      <p class="grownup-note">Grown-up help: NJ’s jobs are little-helper tasks. Please supervise, and keep sprays, cleaners, mops and heavy items with an adult.</p>
+    </section>
     <nav class="tabs" aria-label="Cleaning schedule">
       <button class="tab active" data-period="daily">☀️ Daily</button>
       <button class="tab" data-period="weekly">🫧 Weekly</button>
       <button class="tab" data-period="monthly">🌷 Monthly</button>
     </nav>
-
     <section class="task-panel">
       <div class="section-heading"><div><p class="eyebrow dark" id="periodEyebrow">A FRESH START</p><h2 id="periodTitle">Daily tidy-up</h2></div><span class="period-note" id="periodNote">Fresh checkmarks every day</span></div>
       <div id="roomLists"></div>
       <div class="empty-state hidden" id="emptyState">No tasks here yet. Add one below! 💕</div>
     </section>
-
     <section class="add-card">
       <h2>➕ Add your own task</h2>
       <form id="addTaskForm">
@@ -55,7 +57,6 @@
         <button class="add-button" type="submit">Add to my list 💗</button>
       </form>
     </section>
-
     <footer><p>Made with love for your happy home 🏡</p><button id="resetButton" class="text-button" type="button">Reset this period’s checkmarks</button></footer>
   </main>
   <script src="app.js"></script>
