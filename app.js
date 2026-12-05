@@ -22,12 +22,16 @@ const starterTasks = [
 const STORE_KEY = "myHappyHome.v1";
 const periodNames = {daily:"Daily tidy-up",weekly:"Weekly refresh",monthly:"Monthly deep clean"};
 const periodNotes = {daily:"Fresh checkmarks every day",weekly:"A new list every week",monthly:"A fresh start each month"};
+const kidChores = [
+  {id:"layla",name:"Layla",age:"6-year-old challenge",color:"layla",chores:["Make your bed","Put dirty clothes in the hamper","Put shoes in their spot","Put toys into their bins","Put books and games away","Wipe a low surface with a damp cloth (grown-up prepares it)","Help sweep a small area with a child-size broom"]},
+  {id:"nj",name:"NJ",age:"3-year-old helper challenge",color:"nj",chores:["Put toys into the toy bin","Put shoes by the bedroom door","Put dirty clothes in the hamper","Put board books in their basket","Put stuffed animals on the bed","Help put a pillow on the bed","Put blocks into their container"]}
+];
 let state = loadState();
 let activePeriod = "daily";
 
 function loadState(){
-  try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)); if(saved && Array.isArray(saved.tasks)) { const existing = new Set(saved.tasks.map(t=>t.id)); const additions = starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))).filter(t=>!existing.has(t.id)); saved.tasks.push(...additions); saved.checks = saved.checks || {}; return saved; } } catch(e){}
-  return {tasks:starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))),checks:{},};
+  try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)); if(saved && Array.isArray(saved.tasks)) { const existing = new Set(saved.tasks.map(t=>t.id)); const additions = starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))).filter(t=>!existing.has(t.id)); saved.tasks.push(...additions); saved.checks = saved.checks || {}; saved.kidChecks = saved.kidChecks || {}; return saved; } } catch(e){}
+  return {tasks:starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))),checks:{},kidChecks:{}};
 }
 function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));}
 function periodKey(period){
@@ -39,6 +43,33 @@ function periodKey(period){
 }
 function checkKey(task){return task.id+"|"+periodKey(task.period);}
 function isDone(task){return !!state.checks[checkKey(task)];}
+function renderKidsChallenge(){
+  const container=document.getElementById("kidsChallenge");
+  if(!container)return;
+  const week=periodKey("weekly");
+  let scores={};
+  kidChores.forEach(kid=>{
+    const card=document.createElement("article");card.className="kid-card "+kid.color;
+    const heading=document.createElement("div");heading.className="kid-heading";
+    const name=document.createElement("h3");name.textContent=kid.name;
+    const age=document.createElement("span");age.textContent=kid.age;
+    heading.append(name,age);card.appendChild(heading);
+    const score=document.createElement("p");score.className="kid-score";
+    const count=kid.chores.filter((_,i)=>!!state.kidChecks[week+"|"+kid.id+"|"+i]).length;
+    scores[kid.id]=count;score.textContent="⭐ "+count+" / "+kid.chores.length+" stars";card.appendChild(score);
+    kid.chores.forEach((chore,i)=>{
+      const label=document.createElement("label");label.className="kid-chore"+(state.kidChecks[week+"|"+kid.id+"|"+i]?" done":"");
+      const input=document.createElement("input");input.type="checkbox";input.checked=!!state.kidChecks[week+"|"+kid.id+"|"+i];
+      input.setAttribute("aria-label","Mark "+kid.name+"'s chore complete");
+      input.addEventListener("change",()=>{state.kidChecks[week+"|"+kid.id+"|"+i]=input.checked;save();render();});
+      const text=document.createElement("span");text.textContent=chore;label.append(input,text);card.appendChild(label);
+    });
+    container.appendChild(card);
+  });
+  const result=document.getElementById("captainResult");
+  if(scores.layla===scores.nj)result.textContent=scores.layla===0?"Your first stars are waiting!":"It’s a tie! Layla and NJ are co-captains! 🏆";
+  else result.textContent=(scores.layla>scores.nj?"Layla":"NJ")+" is leading the Cleanup Captain Challenge! Keep cheering each other on! 🌟";
+}
 function render(){
   const date=new Date();
   document.getElementById("todayLabel").textContent=date.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
@@ -70,6 +101,7 @@ function render(){
   document.getElementById("progressPercent").textContent=pct+"%";
   document.querySelector(".progress-ring").style.setProperty("--progress",pct+"%");
   document.getElementById("encouragement").textContent=pct===100&&all.length?"You did it! Look at that happy home! 🎉":pct>0?"You’ve checked off "+done+" little wins. Keep shining!":"Every checkmark is a little win.";
+  renderKidsChallenge();
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{activePeriod=b.dataset.period;render();}));
 document.getElementById("addTaskForm").addEventListener("submit",e=>{
