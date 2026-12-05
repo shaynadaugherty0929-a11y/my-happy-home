@@ -46,7 +46,7 @@ function isDone(task){return !!state.checks[checkKey(task)];}
 function renderKidsChallenge(){
   const container=document.getElementById("kidsChallenge");
   if(!container)return;
-  const week=periodKey("weekly");
+  const today=periodKey("daily");
   let scores={};
   kidChores.forEach(kid=>{
     const card=document.createElement("article");card.className="kid-card "+kid.color;
@@ -55,14 +55,15 @@ function renderKidsChallenge(){
     const age=document.createElement("span");age.textContent=kid.age;
     heading.append(name,age);card.appendChild(heading);
     const score=document.createElement("p");score.className="kid-score";
-    const count=kid.chores.filter((_,i)=>!!state.kidChecks[week+"|"+kid.id+"|"+i]).length;
-    scores[kid.id]=count;score.textContent="⭐ "+count+" / "+kid.chores.length+" stars";card.appendChild(score);
+    const count=kid.chores.filter((_,i)=>!!state.kidChecks[today+"|"+kid.id+"|"+i]).length;
+    scores[kid.id]=count;score.textContent="🌟 "+count+" of "+kid.chores.length+" stars earned";card.appendChild(score);
     kid.chores.forEach((chore,i)=>{
-      const label=document.createElement("label");label.className="kid-chore"+(state.kidChecks[week+"|"+kid.id+"|"+i]?" done":"");
-      const input=document.createElement("input");input.type="checkbox";input.checked=!!state.kidChecks[week+"|"+kid.id+"|"+i];
+      const label=document.createElement("label");label.className="kid-chore"+(state.kidChecks[today+"|"+kid.id+"|"+i]?" done":"");
+      const input=document.createElement("input");input.type="checkbox";input.checked=!!state.kidChecks[today+"|"+kid.id+"|"+i];
       input.setAttribute("aria-label","Mark "+kid.name+"'s chore complete");
-      input.addEventListener("change",()=>{state.kidChecks[week+"|"+kid.id+"|"+i]=input.checked;save();render();});
-      const text=document.createElement("span");text.textContent=chore;label.append(input,text);card.appendChild(label);
+      const heart=document.createElement("span");heart.className="heart-mark";heart.setAttribute("aria-hidden","true");heart.textContent=input.checked?"♥":"♡";
+      input.addEventListener("change",()=>{state.kidChecks[today+"|"+kid.id+"|"+i]=input.checked;save();render();});
+      const text=document.createElement("span");text.textContent=chore;label.append(input,heart,text);card.appendChild(label);
     });
     container.appendChild(card);
   });
