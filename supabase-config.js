@@ -6,5 +6,5 @@
 
 window.MY_HAPPY_HOME_SUPABASE = {
   url: "https://jdziurrobljvlnpecncc.supabase.co",
-  publishableKey: sb_publishable_a2BPE9IAGQzq_Yf01IRynA_AHxbHYPA
+  publishableKey: "sb_publishable_a2BPE9IAGQzq_Yf01IRynA_AHxbHYPA"
 };
