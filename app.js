@@ -3,16 +3,19 @@ const starterTasks = [
   ["Living Room","🛋️","daily",["Tidy pillows and blankets","Put away clutter","Wipe coffee table","Quick floor pickup"]],
   ["Bathroom","🛁","daily",["Wipe bathroom sink","Quick toilet wipe","Hang fresh towels neatly"]],
   ["Bedroom","🧸","daily",["Make the bed","Put clothes away","Clear nightstand"]],
+  ["Kids’ Shared Bedroom","🧸","daily",["Pick up and put away toys","Put shoes in their spot","Put dirty clothes in the hamper","Make both beds","Put books and games away","Clear the bedroom floor","Sweep the floor"]],
   ["Whole Home","🏡","daily",["Do one load of laundry","Quick 10-minute tidy"]],
   ["Kitchen","🧁","weekly",["Clean microwave inside","Mop kitchen floor","Clean out old fridge food","Wipe cabinet fronts"]],
   ["Living Room","🛋️","weekly",["Vacuum rugs and floors","Dust shelves and décor","Clean mirrors and glass"]],
   ["Bathroom","🛁","weekly",["Scrub shower and tub","Clean toilet thoroughly","Mop bathroom floor","Wash bath mats"]],
   ["Bedroom","🧸","weekly",["Change bed sheets","Dust furniture","Vacuum bedroom floor"]],
+  ["Kids’ Shared Bedroom","🧸","weekly",["Wipe down shared surfaces","Dust furniture and shelves","Sweep the floor","Mop the floor","Change both beds’ sheets","Tidy toy bins and bookshelves"]],
   ["Laundry Room","🧺","weekly",["Wipe washer and dryer","Clean lint area","Sweep and mop"]],
   ["Whole Home","🏡","weekly",["Dust ceiling fans","Empty all small bins","Vacuum main areas"]],
   ["Kitchen","🧁","monthly",["Deep-clean oven","Deep-clean microwave","Clean refrigerator shelves and drawers","Wipe pantry shelves"]],
   ["Bathroom","🛁","monthly",["Wash shower curtain or liner","Deep-clean grout","Sort bathroom cabinets"]],
   ["Bedroom","🧸","monthly",["Wash pillows","Clean under the bed","Sort one drawer or closet shelf"]],
+  ["Kids’ Shared Bedroom","🧸","monthly",["Clean under both beds","Sort and donate outgrown toys","Wipe baseboards and bedroom doors","Organize shared closet and drawers"]],
   ["Living Room","🛋️","monthly",["Vacuum under furniture","Wash throw blankets","Dust baseboards"]],
   ["Whole Home","🏡","monthly",["Wipe doors and light switches","Clean window tracks","Replace or clean air filters"]]
 ];
@@ -23,7 +26,7 @@ let state = loadState();
 let activePeriod = "daily";
 
 function loadState(){
-  try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)); if(saved && Array.isArray(saved.tasks)) return saved; } catch(e){}
+  try { const saved = JSON.parse(localStorage.getItem(STORE_KEY)); if(saved && Array.isArray(saved.tasks)) { const existing = new Set(saved.tasks.map(t=>t.id)); const additions = starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))).filter(t=>!existing.has(t.id)); saved.tasks.push(...additions); saved.checks = saved.checks || {}; return saved; } } catch(e){}
   return {tasks:starterTasks.flatMap(([room,icon,period,names])=>names.map((name,i)=>({id:"starter-"+room+"-"+period+"-"+i,room,icon,period,name,custom:false}))),checks:{},};
 }
 function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state));}
@@ -72,7 +75,7 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{act
 document.getElementById("addTaskForm").addEventListener("submit",e=>{
   e.preventDefault();const name=document.getElementById("taskName").value.trim();if(!name)return;
   const room=document.getElementById("taskRoom").value,period=document.getElementById("taskPeriod").value;
-  const icons={"Kitchen":"🧁","Living Room":"🛋️","Bathroom":"🛁","Bedroom":"🧸","Laundry Room":"🧺","Whole Home":"🏡"};
+  const icons={"Kitchen":"🧁","Living Room":"🛋️","Bathroom":"🛁","Bedroom":"🧸","Kids’ Shared Bedroom":"🧸","Laundry Room":"🧺","Whole Home":"🏡"};
   state.tasks.push({id:"custom-"+Date.now(),room,icon:icons[room],period,name,custom:true});save();activePeriod=period;document.getElementById("taskName").value="";render();
 });
 document.getElementById("resetButton").addEventListener("click",()=>{
