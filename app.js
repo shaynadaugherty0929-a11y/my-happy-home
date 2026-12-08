@@ -46,7 +46,7 @@ function isDone(task){return !!state.checks[checkKey(task)];}
 function renderKidsChallenge(){
   const container=document.getElementById("kidsChallenge");
   if(!container)return;
-  const week=periodKey("weekly");
+  const week=periodKey("daily");
   let scores={};
   kidChores.forEach(kid=>{
     const card=document.createElement("article");card.className="kid-card "+kid.color;
