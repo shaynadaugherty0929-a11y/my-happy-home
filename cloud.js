@@ -169,6 +169,19 @@
     const home=await client.from("households").select("invite_code").eq("id",r.data).maybeSingle();
     if(!home.error && home.data) document.getElementById("householdCode").textContent="Invite code: "+home.data.invite_code;
   }));
+  document.getElementById("copyInviteButton").addEventListener("click",()=>run(async()=>{
+    const displayed=document.getElementById("householdCode").textContent||"";
+    const code=displayed.replace(/^Invite code:\s*/,"").trim();
+    if(!code || code==="Ask the household owner for the code") throw new Error("Your invite code is not showing yet. Please wait for the family home to finish loading.");
+    try { await navigator.clipboard.writeText(code); }
+    catch(e) {
+      const field=document.createElement("textarea");field.value=code;field.style.position="fixed";field.style.opacity="0";
+      document.body.appendChild(field);field.select();
+      const copied=document.execCommand("copy");field.remove();
+      if(!copied) throw new Error("Copy is unavailable on this browser. Press and hold the invite code to copy it.");
+    }
+    message("Invite code copied! Send it to your partner. 💗");
+  }));
   document.getElementById("signOutButton").addEventListener("click",()=>run(async()=>{
     const r=await client.auth.signOut();if(r.error)throw r.error;
     householdId=null;show("auth");message("You've signed out.");
