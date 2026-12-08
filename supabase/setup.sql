@@ -178,3 +178,12 @@ grant execute on function public.join_household(text) to authenticated;
 
 -- Keep invite codes private: household members can see them through a future
 -- authenticated app flow, but they are not exposed to anonymous visitors.
+
+-- Explicit API privileges for signed-in family members.
+-- Row Level Security policies above remain the actual access boundary.
+grant usage on schema public to authenticated;
+grant select on public.households to authenticated;
+grant select on public.household_members to authenticated;
+grant select, insert, update, delete on public.home_tasks to authenticated;
+grant select, insert, update, delete on public.task_completions to authenticated;
+grant select, insert, update, delete on public.kid_completions to authenticated;
