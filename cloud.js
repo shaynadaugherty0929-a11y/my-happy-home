@@ -33,6 +33,18 @@
     date.setDate(date.getDate()-weekday);
     return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
   }
+  async function showInviteCode(id) {
+    const codeLine=document.getElementById("householdCode");
+    codeLine.textContent="Retrieving your household invite code…";
+    const result=await client.rpc("get_household_invite_code",{target_household:id});
+    if(result.error) {
+      codeLine.textContent="Your account is connected, but the invite code could not be retrieved yet.";
+      console.warn("Invite code lookup:",result.error.message);
+      return;
+    }
+    codeLine.textContent="Invite code: "+result.data;
+    window.__MY_HAPPY_HOME_INVITE=result.data;
+  }
   async function loadHousehold(id) {
     message("Loading your family's shared home…");
     const [tasks, checks, kids] = await Promise.all([
@@ -52,7 +64,7 @@
     applyState(next);
     show("signed");
     message("You're connected! Changes sync with your family. 💗");
-    document.getElementById("householdCode").textContent = "Invite code: "+(window.__MY_HAPPY_HOME_INVITE || "Ask the household owner for the code");
+    document.getElementById("householdCode").textContent = "Retrieving your household invite code…";
     subscribe();
   }
   async function syncState() {
@@ -122,8 +134,7 @@
     if(memberships.error) throw memberships.error;
     if(memberships.data.length) {
       await loadHousehold(memberships.data[0].household_id);
-      const home=await client.from("households").select("invite_code").eq("id",memberships.data[0].household_id).maybeSingle();
-      if(!home.error && home.data) document.getElementById("householdCode").textContent="Invite code: "+home.data.invite_code;
+      await showInviteCode(memberships.data[0].household_id);
     } else {
       show("household");
       message("You're signed in. Create your family home or join one with an invite code.");
@@ -166,8 +177,7 @@
     const r=await client.rpc("join_household",{code});
     if(r.error) throw r.error;
     await loadHousehold(r.data);
-    const home=await client.from("households").select("invite_code").eq("id",r.data).maybeSingle();
-    if(!home.error && home.data) document.getElementById("householdCode").textContent="Invite code: "+home.data.invite_code;
+    await showInviteCode(r.data);
   }));
   document.getElementById("copyInviteButton").addEventListener("click",()=>run(async()=>{
     const displayed=document.getElementById("householdCode").textContent||"";
