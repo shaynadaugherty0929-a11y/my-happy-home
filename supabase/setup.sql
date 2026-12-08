@@ -187,3 +187,36 @@ grant select on public.household_members to authenticated;
 grant select, insert, update, delete on public.home_tasks to authenticated;
 grant select, insert, update, delete on public.task_completions to authenticated;
 grant select, insert, update, delete on public.kid_completions to authenticated;
+
+
+-- Allow signed-in household members to retrieve only their own household's invite code.
+create or replace function public.get_household_invite_code(target_household uuid)
+returns text
+language plpgsql
+security definer
+set search_path = public, auth, pg_temp
+as $$
+declare
+  result_code text;
+begin
+  if auth.uid() is null then
+    raise exception 'You must be signed in.';
+  end if;
+  if not exists (
+    select 1 from public.household_members
+    where household_id = target_household and user_id = auth.uid()
+  ) then
+    raise exception 'You are not a member of this household.';
+  end if;
+  select invite_code into result_code
+  from public.households
+  where id = target_household;
+  if result_code is null then
+    raise exception 'Household invite code was not found.';
+  end if;
+  return result_code;
+end;
+$$;
+
+revoke all on function public.get_household_invite_code(uuid) from public;
+grant execute on function public.get_household_invite_code(uuid) to authenticated;
